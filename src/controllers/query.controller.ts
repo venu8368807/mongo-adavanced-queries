@@ -80,3 +80,9 @@ export const getWithoutStock = asyncHandler(async (_req, res) => {
   }).lean();
   res.json(products);
 });
+
+
+export const getAllProducts = asyncHandler(async (_req, res) => {
+  const products = await Product.find().lean();
+  res.json(products);
+});

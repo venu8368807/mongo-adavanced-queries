@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { getAllProducts } from "../controllers/query.controller";
 import {
   getPriceOrRating,
   getPriceAndRating,
@@ -24,5 +25,7 @@ router.get("/name-product1", getNameContainsProduct1);
 router.get("/tags-new", getTagsNew);
 router.get("/has-tags", getHasTags);
 router.get("/without-stock", getWithoutStock);
+
+router.get("/all", getAllProducts);
 
 export default router;

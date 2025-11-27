@@ -1,4 +1,4 @@
-import { Schema, model, Document } from "mongoose";
+import mongoose, { Schema, model, Document } from "mongoose";
 
 export interface IReview {
   user: string;
@@ -7,10 +7,10 @@ export interface IReview {
 }
 
 export interface IProduct extends Document {
-  _id: number; // numeric _id as in assignment
+  _id: number;
   name: string;
   category: string;
-  price?: number; // will get renamed to cost for some docs
+  price?: number;
   cost?: number;
   rating: number;
   tags?: string[];
@@ -32,11 +32,12 @@ const ProductSchema = new Schema<IProduct>({
   name: { type: String, required: true },
   category: { type: String, required: true },
   price: { type: Number },
-  cost: { type: Number }, // for $rename price -> cost
+  cost: { type: Number },
   rating: { type: Number, required: true },
   tags: [{ type: String }],
   stock: { type: Number },
   reviews: { type: [ReviewSchema], default: [] }
 });
 
-export const Product = model<IProduct>("Product", ProductSchema);
+export const Product =
+  mongoose.models.Product || model<IProduct>("Product", ProductSchema);
